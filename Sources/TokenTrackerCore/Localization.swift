@@ -46,6 +46,7 @@ public struct Localizer {
         .refreshInterval: "Refresh Interval",
         .language: "Language",
         .launchAtLogin: "Launch at Login",
+        .openLoginItemsSettings: "Open Login Items Settings",
         .quit: "Quit",
         .windowNotOpen: "none yet (opens on first use)",
         .windowNotReported: "not reported",
@@ -197,6 +198,7 @@ public struct Localizer {
         .refreshInterval: "새로고침 간격",
         .language: "언어",
         .launchAtLogin: "로그인 시 실행",
+        .openLoginItemsSettings: "로그인 항목 설정 열기",
         .quit: "종료",
         .windowNotOpen: "아직 없음(첫 사용 시 시작)",
         .windowNotReported: "제공되지 않음",
@@ -349,6 +351,7 @@ public enum L10nKey: String {
     case refreshInterval
     case language
     case launchAtLogin
+    case openLoginItemsSettings
     case quit
     case windowNotOpen
     case windowNotReported

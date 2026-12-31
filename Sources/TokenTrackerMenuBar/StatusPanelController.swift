@@ -10,6 +10,7 @@ struct StatusPanelActions {
     let openCodexAuth: @MainActor () -> Void
     let exportHistoryCSV: @MainActor () -> Void
     let toggleLaunchAtLogin: @MainActor () -> Void
+    let openLoginItemsSettings: @MainActor () -> Void
     let pause1h: @MainActor () -> Void
     let pause3h: @MainActor () -> Void
     let pauseUntilResumed: @MainActor () -> Void
@@ -32,6 +33,7 @@ struct StatusPanelContext {
     let codexCredentialSource: ClaudeCredentialSource
     let launchAtLoginEnabled: Bool
     let launchAtLoginStatus: String
+    let launchAtLoginRequiresApproval: Bool
     let runningInstanceCount: Int
     /// A newer release than this build, when the daily check found one.
     let availableUpdateVersion: String?
@@ -153,6 +155,7 @@ final class StatusPanelController: NSObject, NSPopoverDelegate {
             openCodexAuth: closing(actions.openCodexAuth),
             exportHistoryCSV: closing(actions.exportHistoryCSV),
             toggleLaunchAtLogin: actions.toggleLaunchAtLogin,
+            openLoginItemsSettings: closing(actions.openLoginItemsSettings),
             pause1h: actions.pause1h,
             pause3h: actions.pause3h,
             pauseUntilResumed: actions.pauseUntilResumed,

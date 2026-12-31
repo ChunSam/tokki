@@ -327,6 +327,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             openCodexAuth: { [weak self] in self?.openCodexAuth() },
             exportHistoryCSV: { [weak self] in self?.exportHistoryCSV() },
             toggleLaunchAtLogin: { [weak self] in self?.toggleLaunchAtLogin() },
+            openLoginItemsSettings: { [weak self] in self?.loginItemManager.openSystemSettings() },
             pause1h: { [weak self] in self?.pausePolling(for: 3600) },
             pause3h: { [weak self] in self?.pausePolling(for: 3 * 3600) },
             pauseUntilResumed: { [weak self] in self?.pausePollingUntilResumed() },
@@ -356,6 +357,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ),
             launchAtLoginEnabled: loginItemManager.isEnabled,
             launchAtLoginStatus: loginItemManager.statusLabel(localizer: localizer),
+            launchAtLoginRequiresApproval: loginItemManager.requiresApproval,
             runningInstanceCount: reporter.runningInstanceCount,
             availableUpdateVersion: availableUpdateVersion,
             adminCosts: adminCostViews()

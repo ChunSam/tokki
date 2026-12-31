@@ -992,4 +992,9 @@ expect(UpdateCheck.isDue(nextCheckAt: nil, now: updateAttempt), "the first check
 expect(!UpdateCheck.isDue(nextCheckAt: updateAttempt.addingTimeInterval(60), now: updateAttempt), "a check is not due before its time")
 expect(UpdateCheck.isDue(nextCheckAt: updateAttempt, now: updateAttempt), "a check is due at its time")
 
+// The login item approval shortcut exists only on macOS; its label must not fall
+// back to the key name or to English.
+expectEqual(Localizer(language: .english).text(.openLoginItemsSettings), "Open Login Items Settings", "the login item shortcut has English text")
+expectEqual(Localizer(language: .korean).text(.openLoginItemsSettings), "로그인 항목 설정 열기", "the login item shortcut has Korean text")
+
 print("TokenTrackerSmokeTests passed")

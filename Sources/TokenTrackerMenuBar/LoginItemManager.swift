@@ -8,6 +8,11 @@ final class LoginItemManager {
         SMAppService.mainApp.status == .enabled
     }
 
+    /// Registered, but macOS will not launch it until the user allows it in System Settings.
+    var requiresApproval: Bool {
+        SMAppService.mainApp.status == .requiresApproval
+    }
+
     func statusLabel(localizer: Localizer) -> String {
         switch SMAppService.mainApp.status {
         case .enabled:
@@ -21,6 +26,10 @@ final class LoginItemManager {
         @unknown default:
             return localizer.text(.statusUnknown)
         }
+    }
+
+    func openSystemSettings() {
+        SMAppService.openSystemSettingsLoginItems()
     }
 
     func setEnabled(_ enabled: Bool) throws {
