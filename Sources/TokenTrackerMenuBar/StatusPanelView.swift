@@ -655,6 +655,9 @@ private struct StatusPanelFooter: View {
                     Text("\(localizer.text(.launchAtLogin)): \(context.launchAtLoginStatus)")
                 }
             }
+            if context.launchAtLoginRequiresApproval {
+                Button(localizer.text(.openLoginItemsSettings), action: actions.openLoginItemsSettings)
+            }
             Divider()
             Button(localizer.text(.quit), action: actions.quit)
                 .keyboardShortcut("q")

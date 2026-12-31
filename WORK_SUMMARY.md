@@ -86,7 +86,7 @@ Token tracker/
 제공자별 블록:
 
 - 5시간 / 7일 잔량, 상태(정상 · 캐시 데이터 · 요청 제한 · 다시 로그인 필요 · …)와 설명, 복구 방법
-- Claude 토큰이 만료됐고 자격 증명 저장소가 8시간 넘게 갱신되지 않았으면 경과 시간 한 줄 추가
+- 토큰이 만료됐고 자격 증명 저장소가 Claude는 8시간, Codex는 10일 넘게 갱신되지 않았으면 경과 시간 한 줄 추가
   (`자격 증명이 2d 3h째 갱신되지 않음`) — "다시 로그인했는데도 안 되는" 이유가 이 줄이다
 - 예상 소진(`~2h 10m`, 리셋 전 소진이면 표시), 5시간/7일 리셋, 데이터 출처, 플랜, 기술 오류
 
@@ -210,6 +210,9 @@ Token tracker/
 - `Launch at Login: Disabled`
 - `Launch at Login: Requires approval in System Settings`
 - `Launch at Login: App bundle not found`
+
+승인이 필요한 상태일 때만 바로 아래에 `Open Login Items Settings` 항목이 나온다. 누르면
+`SMAppService.openSystemSettingsLoginItems()`로 시스템 설정의 로그인 항목 화면을 연다.
 
 ## 주요 파일
 
@@ -341,6 +344,4 @@ osascript -e 'tell application "System Events" to exists process "TokenTrackerMe
 
 ## 다음 개선 후보
 
-- 로그인 항목 승인 상태를 System Settings로 바로 여는 버튼 추가
 - signed/notarized 배포 빌드 구성
-- Codex도 자격 증명 저장소 신선도를 메뉴에 표시 (지금은 Claude만)
